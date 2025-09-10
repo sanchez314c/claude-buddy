@@ -1,0 +1,16 @@
+{
+  "description": "claude-buddy-core: Load soul, identity, user profile, and workspace context at session start",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/session-start.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "claude-buddy-skills",
+  "description": "Full command library: 49 commands covering repo lifecycle, code review, TDD, recon, orchestration, media, and more.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jason Paul Michaels",
+    "email": "jason@speedheathens.com"
+  }
+}

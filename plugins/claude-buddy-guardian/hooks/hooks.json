@@ -1,0 +1,17 @@
+{
+  "description": "claude-buddy-guardian: Auto-backup files before edit/write operations",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/pre-edit-backup.py",
+            "timeout": 5
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit"
+      }
+    ]
+  }
+}

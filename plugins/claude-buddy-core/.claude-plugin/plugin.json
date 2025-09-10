@@ -1,0 +1,9 @@
+{
+  "name": "claude-buddy-core",
+  "description": "Soul, identity, and workspace system. Loads persistent personality and context into every session.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jason Paul Michaels",
+    "email": "jason@speedheathens.com"
+  }
+}
