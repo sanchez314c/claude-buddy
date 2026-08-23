@@ -13,21 +13,21 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
 | 1 | `/commit` — auto-generate commit from diff | HAVE | In skills plugin (migrated) |
-| 2 | `/commit-push-pr` — commit + push + create PR | GAP | OpenClaw has this as a dedicated workflow |
-| 3 | `/clean_gone` — remove stale local branches | GAP | OpenClaw commit-commands plugin |
+| 2 | `/commit-push-pr` — commit + push + create PR | HAVE | claude-buddy-commit plugin (ported 2026-04-10) |
+| 3 | `/clean_gone` — remove stale local branches | HAVE | claude-buddy-commit plugin (ported 2026-04-10) |
 | 4 | `/code-review` — 4-agent PR review with confidence scoring | HAVE | In skills/agents + agents plugin |
-| 5 | `/feature-dev` — 7-phase guided feature development | GAP | OpenClaw's most complex workflow |
-| 6 | `/new-sdk-app` — Agent SDK project scaffolding | GAP | OpenClaw agent-sdk-dev plugin |
-| 7 | `/ralph-loop` — self-referential iteration loop | GAP | OpenClaw ralph-wiggum plugin |
-| 8 | `/cancel-ralph` — stop active loop | GAP | Part of ralph-wiggum |
-| 9 | `/hookify` — create hooks from conversation patterns | GAP | OpenClaw hookify plugin (complex) |
-| 10 | `/hookify:list` — list hookify rules | GAP | Part of hookify |
-| 11 | `/hookify:configure` — manage hookify rules | GAP | Part of hookify |
-| 12 | `/hookify:help` — hookify docs | GAP | Part of hookify |
-| 13 | `/plugin-dev:create-plugin` — 8-phase plugin creation | GAP | OpenClaw plugin-dev plugin |
-| 14 | `/triage-issue` — GitHub issue auto-triage | GAP | OpenClaw built-in command |
-| 15 | `/dedupe` — find duplicate GitHub issues | GAP | OpenClaw built-in command |
-| 16 | `/pr-review-toolkit:review-pr` — 6-agent PR review | PARTIAL | Have code-reviewer agent, missing 5 specialized agents |
+| 5 | `/feature-dev` — 7-phase guided feature development | HAVE | claude-buddy-feature-dev plugin (ported 2026-04-10) |
+| 6 | `/new-sdk-app` — Agent SDK project scaffolding | HAVE | claude-buddy-agent-sdk plugin (ported 2026-04-10) |
+| 7 | `/ralph-loop` — self-referential iteration loop | HAVE | claude-buddy-ralph-loop plugin (ported 2026-04-10) |
+| 8 | `/cancel-ralph` — stop active loop | HAVE | claude-buddy-ralph-loop plugin (ported 2026-04-10) |
+| 9 | `/hookify` — create hooks from conversation patterns | BLOCKED | Not in claude-plugins-official; third-party source (coder-lab-plog/hookify) |
+| 10 | `/hookify:list` — list hookify rules | BLOCKED | Part of hookify |
+| 11 | `/hookify:configure` — manage hookify rules | BLOCKED | Part of hookify |
+| 12 | `/hookify:help` — hookify docs | BLOCKED | Part of hookify |
+| 13 | `/plugin-dev:create-plugin` — 8-phase plugin creation | HAVE | claude-buddy-plugin-dev plugin (ported 2026-04-10) |
+| 14 | `/triage-issue` — GitHub issue auto-triage | HAVE | claude-buddy-gh-triage plugin (ported 2026-04-10) |
+| 15 | `/dedupe` — find duplicate GitHub issues | HAVE | claude-buddy-gh-triage plugin (ported 2026-04-10) |
+| 16 | `/pr-review-toolkit:review-pr` — 6-agent PR review | HAVE | claude-buddy-pr-review plugin (ported 2026-04-10) |
 | 17 | `/cost` — API usage costs | NATIVE | Built into Claude Code |
 | 18 | `/effort` — control effort level | NATIVE | Built into Claude Code |
 | 19 | `/release-notes` — version release notes | NATIVE | Built into Claude Code |
@@ -42,7 +42,7 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 | 28 | `/help` — help docs | NATIVE | Built into Claude Code |
 | 29 | `/powerup` — interactive lessons | NATIVE | Built into Claude Code |
 
-**Commands subtotal: 8 HAVE, 11 NATIVE, 10 GAP, 1 PARTIAL**
+**Commands subtotal: 16 HAVE, 11 NATIVE, 0 GAP, 0 PARTIAL, 4 BLOCKED (hookify)**
 
 ---
 
@@ -50,23 +50,23 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| 30 | `agent-sdk-verifier-py` — Python SDK validation | GAP | OpenClaw agent-sdk-dev |
-| 31 | `agent-sdk-verifier-ts` — TypeScript SDK validation | GAP | OpenClaw agent-sdk-dev |
-| 32 | `code-explorer` — execution path tracing | GAP | OpenClaw feature-dev plugin |
-| 33 | `code-architect` — architecture design | HAVE | In agents plugin |
-| 34 | `code-reviewer` — code quality review | HAVE | In agents plugin |
-| 35 | `comment-analyzer` — code comment accuracy | GAP | OpenClaw pr-review-toolkit |
-| 36 | `pr-test-analyzer` — test coverage quality | GAP | OpenClaw pr-review-toolkit |
-| 37 | `silent-failure-hunter` — error handling issues | GAP | OpenClaw pr-review-toolkit |
-| 38 | `type-design-analyzer` — type system quality | GAP | OpenClaw pr-review-toolkit |
-| 39 | `code-simplifier` — complexity reduction | GAP | OpenClaw pr-review-toolkit |
-| 40 | `conversation-analyzer` — pattern detection | GAP | OpenClaw hookify |
-| 41 | `agent-creator` — AI-assisted agent generation | GAP | OpenClaw plugin-dev |
-| 42 | `plugin-validator` — plugin structure validation | GAP | OpenClaw plugin-dev |
+| 30 | `agent-sdk-verifier-py` — Python SDK validation | HAVE | claude-buddy-agent-sdk (ported 2026-04-10) |
+| 31 | `agent-sdk-verifier-ts` — TypeScript SDK validation | HAVE | claude-buddy-agent-sdk (ported 2026-04-10) |
+| 32 | `code-explorer` — execution path tracing | HAVE | claude-buddy-feature-dev (ported 2026-04-10) |
+| 33 | `code-architect` — architecture design | HAVE | In agents plugin + feature-dev |
+| 34 | `code-reviewer` — code quality review | HAVE | In agents plugin + feature-dev + pr-review |
+| 35 | `comment-analyzer` — code comment accuracy | HAVE | claude-buddy-pr-review (ported 2026-04-10) |
+| 36 | `pr-test-analyzer` — test coverage quality | HAVE | claude-buddy-pr-review (ported 2026-04-10) |
+| 37 | `silent-failure-hunter` — error handling issues | HAVE | claude-buddy-pr-review (ported 2026-04-10) |
+| 38 | `type-design-analyzer` — type system quality | HAVE | claude-buddy-pr-review (ported 2026-04-10) |
+| 39 | `code-simplifier` — complexity reduction | HAVE | claude-buddy-pr-review (ported 2026-04-10) |
+| 40 | `conversation-analyzer` — pattern detection | BLOCKED | Part of hookify (third-party) |
+| 41 | `agent-creator` — AI-assisted agent generation | HAVE | claude-buddy-plugin-dev (ported 2026-04-10) |
+| 42 | `plugin-validator` — plugin structure validation | HAVE | claude-buddy-plugin-dev (ported 2026-04-10) |
 | 43 | `spec-reviewer` — pre-implementation gate | HAVE | In agents plugin |
 | 44 | `triangulator` — bias triangulation | HAVE | In agents plugin |
 
-**Agents subtotal: 4 HAVE, 10 GAP**
+**Agents subtotal: 14 HAVE, 1 BLOCKED (conversation-analyzer/hookify)**
 
 ---
 
@@ -78,7 +78,7 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 | 46 | Local plugin installation | HAVE | Via --plugin-dir launcher |
 | 47 | Plugin auto-discovery (commands, agents, skills, hooks) | NATIVE | Claude Code built-in |
 | 48 | Plugin skill invocation with stable names | NATIVE | Claude Code built-in |
-| 49 | Plugin output styles (explanatory, learning) | GAP | OpenClaw has 2 output style plugins |
+| 49 | Plugin output styles (explanatory, learning) | HAVE | claude-buddy-explanatory-style + claude-buddy-learning-style (ported 2026-04-10) |
 | 50 | Plugin bin/ executables | NATIVE | Claude Code built-in |
 | 51 | Plugin CLAUDE.md auto-loading | NATIVE | Claude Code built-in |
 | 52 | 13 bundled plugins in marketplace | N/A | We build our own, not theirs |
@@ -101,8 +101,8 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 | 62 | TaskCreated hooks | GAP | Not using yet |
 | 63 | CwdChanged hooks | GAP | Not using yet |
 | 64 | FileChanged hooks | GAP | Not using yet |
-| 65 | Security pattern detection (9 patterns) | GAP | OpenClaw security-guidance plugin |
-| 66 | Hookify rule engine (YAML + regex + conditions) | GAP | OpenClaw hookify plugin |
+| 65 | Security pattern detection (9 patterns) | HAVE | claude-buddy-security (ported 2026-04-10) |
+| 66 | Hookify rule engine (YAML + regex + conditions) | BLOCKED | Third-party source, not in official marketplace |
 
 ---
 
@@ -137,7 +137,7 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 | 90 | Network isolation | NATIVE | Claude Code built-in |
 | 91 | Settings hierarchy (global/project/local/managed) | NATIVE | Claude Code built-in |
 | 92 | Managed settings for org policy | NATIVE | Claude Code built-in |
-| 93 | Example settings profiles (lax/strict/sandbox) | GAP | OpenClaw provides these, we don't yet |
+| 93 | Example settings profiles (lax/strict/sandbox) | HAVE | examples/settings/ (ported 2026-04-10) |
 
 ---
 
@@ -156,13 +156,13 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| 98 | @claude mention trigger for issues/PRs | GAP | OpenClaw GitHub Action workflow |
-| 99 | Auto-triage new issues | GAP | OpenClaw workflow |
-| 100 | Auto-close duplicate issues | GAP | OpenClaw workflow |
-| 101 | Issue lifecycle management | GAP | OpenClaw workflow |
-| 102 | Lock closed issues | GAP | OpenClaw workflow |
-| 103 | Sweep/cleanup operations | GAP | OpenClaw workflow |
-| 104 | GitHub CLI wrapper (sandboxed) | GAP | OpenClaw scripts/gh.sh |
+| 98 | @claude mention trigger for issues/PRs | HAVE | .github/workflows/claude.yml (ported 2026-04-10) |
+| 99 | Auto-triage new issues | HAVE | .github/workflows/claude-issue-triage.yml (ported 2026-04-10) |
+| 100 | Auto-close duplicate issues | HAVE | .github/workflows/auto-close-duplicates.yml + claude-dedupe-issues.yml (ported 2026-04-10) |
+| 101 | Issue lifecycle management | HAVE | .github/workflows/issue-lifecycle-comment.yml (ported 2026-04-10) |
+| 102 | Lock closed issues | HAVE | .github/workflows/lock-closed-issues.yml (ported 2026-04-10) |
+| 103 | Sweep/cleanup operations | HAVE | .github/workflows/sweep.yml (ported 2026-04-10) |
+| 104 | GitHub CLI wrapper (sandboxed) | GAP | Not in claude-plugins-official; gh CLI is native to Claude Code |
 
 ---
 
@@ -170,10 +170,10 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| 105 | DevContainer with Node 20 | GAP | OpenClaw .devcontainer/ |
-| 106 | Pre-configured VS Code extensions | GAP | Part of devcontainer |
-| 107 | Zsh + Powerlevel10k | GAP | Part of devcontainer |
-| 108 | Network firewall/isolation | GAP | OpenClaw init-firewall.sh |
+| 105 | DevContainer with Node 20 | HAVE | .devcontainer/devcontainer.json (ported 2026-04-10) |
+| 106 | Pre-configured VS Code extensions | HAVE | Part of .devcontainer/devcontainer.json (ported 2026-04-10) |
+| 107 | Zsh + Powerlevel10k | HAVE | Part of .devcontainer/Dockerfile (ported 2026-04-10) |
+| 108 | Network firewall/isolation | HAVE | .devcontainer/init-firewall.sh (ported 2026-04-10) |
 
 ---
 
@@ -198,31 +198,26 @@ Status key: HAVE = claude-buddy has it | NATIVE = Claude Code provides it (no pl
 
 ## GAP SUMMARY
 
-### Must-Build Plugins (feature parity)
+### Ported 2026-04-10 (13 of 14)
 
-| Priority | Gap | What to build | Effort |
-|----------|-----|---------------|--------|
-| HIGH | `/feature-dev` 7-phase workflow | Port from OpenClaw feature-dev plugin | Medium |
-| HIGH | `/hookify` rule engine | Port from OpenClaw hookify plugin (complex) | Large |
-| HIGH | Security hook (9 patterns) | Port from OpenClaw security-guidance plugin | Small |
-| HIGH | PR review toolkit (5 agents) | Port comment-analyzer, test-analyzer, silent-failure-hunter, type-design, simplifier | Medium |
-| MED | `/commit-push-pr` workflow | Port from OpenClaw commit-commands plugin | Small |
-| MED | `/clean_gone` branch cleanup | Port from OpenClaw commit-commands plugin | Small |
-| MED | `/plugin-dev:create-plugin` workflow | Port from OpenClaw plugin-dev plugin | Large |
-| MED | Output style plugins (explanatory, learning) | Port from OpenClaw | Small |
-| MED | `/ralph-loop` iteration engine | Port from OpenClaw ralph-wiggum plugin | Medium |
-| LOW | Agent SDK scaffolding | Port from OpenClaw agent-sdk-dev plugin | Medium |
-| LOW | GitHub issue triage/dedupe | Port from OpenClaw built-in commands | Medium |
-| LOW | CI/CD workflows (7 workflows) | Port from OpenClaw .github/ | Medium |
-| LOW | DevContainer setup | Port from OpenClaw .devcontainer/ | Small |
-| LOW | Settings example profiles | Port from OpenClaw examples/ | Small |
+| Priority | Gap | Status | Destination |
+|----------|-----|--------|-------------|
+| HIGH | `/feature-dev` 7-phase workflow | DONE | claude-buddy-feature-dev |
+| HIGH | `/hookify` rule engine | BLOCKED | Not in claude-plugins-official (third-party) |
+| HIGH | Security hook (9 patterns) | DONE | claude-buddy-security |
+| HIGH | PR review toolkit (5 agents) | DONE | claude-buddy-pr-review |
+| MED | `/commit-push-pr` workflow | DONE | claude-buddy-commit |
+| MED | `/clean_gone` branch cleanup | DONE | claude-buddy-commit |
+| MED | `/plugin-dev:create-plugin` workflow | DONE | claude-buddy-plugin-dev |
+| MED | Output style plugins (explanatory, learning) | DONE | claude-buddy-explanatory-style + claude-buddy-learning-style |
+| MED | `/ralph-loop` iteration engine | DONE | claude-buddy-ralph-loop |
+| LOW | Agent SDK scaffolding | DONE | claude-buddy-agent-sdk |
+| LOW | GitHub issue triage/dedupe | DONE | claude-buddy-gh-triage |
+| LOW | CI/CD workflows (7 workflows) | DONE | .github/workflows/ (10 workflows) |
+| LOW | DevContainer setup | DONE | .devcontainer/ |
+| LOW | Settings example profiles | DONE | examples/settings/ |
 
-### Total Gaps: 14 items
-### Estimated effort to reach full parity: ~40 hours of focused work
+### Final tally: 13 of 14 ported, 1 BLOCKED (hookify — not in official marketplace)
 
-### Priority recommendation:
-1. Security hook (small, high impact)
-2. `/feature-dev` workflow (high usage)
-3. `/commit-push-pr` + `/clean_gone` (quick wins)
-4. PR review toolkit agents (5 agents)
-5. `/hookify` rule engine (complex but powerful)
+### Remaining work
+- `/hookify` rule engine: needs decision on whether to port `coder-lab-plog/hookify` (third-party) or build from scratch
