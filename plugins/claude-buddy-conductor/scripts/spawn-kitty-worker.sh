@@ -20,6 +20,9 @@ kitty @ --to "unix:${KITTY_SOCKET}" launch \
     --type=tab \
     --title="[worker] ${TITLE}" \
     --cwd="${CWD}" \
-    bash -c "claude-buddy -p \"${PROMPT}\" --output-format text; echo ''; echo 'Worker completed. Press Enter to close.'; read"
+    # Security: pass PROMPT as a positional parameter instead of interpolating it
+    # into the bash -c string. Interpolation let any double-quote in the prompt
+    # break out and execute arbitrary commands as the invoking user.
+    bash -c 'claude-buddy -p "$1" --output-format text; echo; echo "Worker completed. Press Enter to close."; read' _ "${PROMPT}"
 
 echo "Worker spawned: ${TITLE}"
