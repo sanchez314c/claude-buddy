@@ -1,1 +1,8 @@
 __pycache__/
+archive/
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+venv/
