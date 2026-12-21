@@ -1,0 +1,9 @@
+{
+  "name": "claude-buddy-gh-triage",
+  "version": "1.0.0",
+  "description": "GitHub issue triage and deduplication — /triage-issue auto-labels new issues, /dedupe finds and closes duplicates",
+  "author": {
+    "name": "Anthropic",
+    "email": "support@anthropic.com"
+  }
+}

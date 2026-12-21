@@ -1,0 +1,9 @@
+{
+  "name": "claude-buddy-agent-sdk",
+  "version": "1.0.0",
+  "description": "Claude Agent SDK development plugin with scaffolding command (/new-sdk-app) and verifier agents for Python and TypeScript SDK projects",
+  "author": {
+    "name": "Anthropic",
+    "email": "support@anthropic.com"
+  }
+}
